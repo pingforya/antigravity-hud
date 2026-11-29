@@ -1,5 +1,6 @@
 node_modules/
 .last_bg_sync.json
+packages/asar-patcher/.last_bg_sync.json
 **/__pycache__/
 *.pyc
 *.bak
@@ -8,6 +9,6 @@ node_modules/
 *.stale-*
 *.lock
 *.log
-plugins/agy-hud/assets/hakimi-memory.local.md
+packages/hud/plugin/assets/hakimi-memory.local.md
 .DS_Store
 Thumbs.db

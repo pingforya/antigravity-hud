@@ -53,10 +53,10 @@ if ($ContextLimit -ne 0 -and $RestoreBackend) {
 }
 
 $scriptDir      = $PSScriptRoot
-$fastPatchJs    = Join-Path $scriptDir "fast-patch.cjs"
-$backendPatchJs = Join-Path $scriptDir "core\backend-patcher.cjs"
-$bgSyncJs       = Join-Path $scriptDir "bg-sync-i18n.cjs"
-$syncStatusPath = Join-Path $scriptDir ".last_bg_sync.json"
+$fastPatchJs    = Join-Path $scriptDir "packages\asar-patcher\fast-patch.cjs"
+$backendPatchJs = Join-Path $scriptDir "packages\backend-1m\backend-patcher.cjs"
+$bgSyncJs       = Join-Path $scriptDir "packages\asar-patcher\bg-sync-i18n.cjs"
+$syncStatusPath = Join-Path $scriptDir "packages\asar-patcher\.last_bg_sync.json"
 
 if ($env:AGY_CHINESE_ROOT) {
     $chineseRoot = [IO.Path]::GetFullPath($env:AGY_CHINESE_ROOT)

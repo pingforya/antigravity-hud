@@ -33,24 +33,25 @@ jobs:
             const { spawnSync } = require('child_process');
             const jsFiles = [
               'cli.js',
-              'paths.cjs',
-              'fast-patch.cjs',
-              'bg-sync-i18n.cjs',
-              'apply-new-chat-persona.cjs',
-              'unified-patch.cjs',
-              'core/hud-runtime.js',
-              'core/new-chat-persona.js',
-              'core/telemetry-parser.cjs',
-              'core/backend-patcher.cjs',
-              'core/swarm-zh-patch.cjs',
-              'plugins/agy-hud/scripts/hud-hook.cjs',
-              'plugins/agy-hud/scripts/persona-mode.cjs',
-              'plugins/agy-hud/scripts/telemetry-parser.cjs',
-              'plugins/agy-hud/sidecars/telemetry/server.mjs',
-              'test/verify.js',
-              'test/persona-mode.test.cjs',
-              'test/new-chat-persona.test.cjs',
-              'test/ui-and-server.test.cjs'
+              'packages/hud/index.cjs',
+              'packages/hud/runtime/hud-runtime.js',
+              'packages/hud/runtime/new-chat-persona.js',
+              'packages/hud/plugin/scripts/hud-hook.cjs',
+              'packages/hud/plugin/scripts/persona-mode.cjs',
+              'packages/hud/plugin/scripts/telemetry-parser.cjs',
+              'packages/hud/plugin/sidecars/telemetry/server.mjs',
+              'packages/hud/test/verify.js',
+              'packages/hud/test/persona-mode.test.cjs',
+              'packages/hud/test/new-chat-persona.test.cjs',
+              'packages/hud/test/ui-and-server.test.cjs',
+              'packages/asar-patcher/paths.cjs',
+              'packages/asar-patcher/fast-patch.cjs',
+              'packages/asar-patcher/memory-patch.cjs',
+              'packages/asar-patcher/bg-sync-i18n.cjs',
+              'packages/asar-patcher/test/memory-patch.test.cjs',
+              'packages/swarm-zh/swarm-zh-patch.cjs',
+              'packages/swarm-zh/test/swarm-zh-patch.test.cjs',
+              'packages/backend-1m/backend-patcher.cjs'
             ];
             for (const f of jsFiles) {
               const r = spawnSync(process.execPath, ['--check', f], { stdio: 'inherit' });
@@ -58,31 +59,31 @@ jobs:
             }
             for (const jf of [
               'package.json',
-              'plugins/agy-hud/plugin.json',
-              'plugins/agy-hud/hooks.json',
-              'plugins/agy-hud/sidecars/telemetry/sidecar.json',
-              'plugins/swarm-zh/manifest.json'
+              'packages/hud/plugin/plugin.json',
+              'packages/hud/plugin/hooks.json',
+              'packages/hud/plugin/sidecars/telemetry/sidecar.json',
+              'packages/swarm-zh/assets/manifest.json'
             ]) {
               JSON.parse(fs.readFileSync(jf, 'utf8'));
             }
-            const html = fs.readFileSync('plugins/agy-hud/sidecars/telemetry/ui.html', 'utf8');
+            const html = fs.readFileSync('packages/hud/plugin/sidecars/telemetry/ui.html', 'utf8');
             const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
             if (scripts.length < 2) throw new Error('Expected script tags in ui.html');
             scripts.forEach((m, i) => new vm.Script(m[1], { filename: 'ui.html#' + i }));
             const emojiRe = /[\p{Emoji_Presentation}\p{Extended_Pictographic}\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u25B6\u25B4\u25BE\uFE0F]/gu;
             for (const target of [
-              'plugins/agy-hud/sidecars/telemetry/ui.html',
-              'core/hud-runtime.js',
-              'core/new-chat-persona.js',
+              'packages/hud/plugin/sidecars/telemetry/ui.html',
+              'packages/hud/index.cjs',
+              'packages/hud/runtime/hud-runtime.js',
+              'packages/hud/runtime/new-chat-persona.js',
               'cli.js',
-              'paths.cjs',
-              'fast-patch.cjs',
-              'unified-patch.cjs',
-              'apply-new-chat-persona.cjs',
-              'bg-sync-i18n.cjs',
-              'core/backend-patcher.cjs',
+              'packages/asar-patcher/paths.cjs',
+              'packages/asar-patcher/fast-patch.cjs',
+              'packages/asar-patcher/memory-patch.cjs',
+              'packages/asar-patcher/bg-sync-i18n.cjs',
+              'packages/backend-1m/backend-patcher.cjs',
               'patch.ps1',
-              'test/verify.js'
+              'packages/hud/test/verify.js'
             ]) {
               const hit = fs.readFileSync(target, 'utf8').match(emojiRe);
               if (hit) throw new Error('Emoji/pictograph found in ' + target + ': ' + JSON.stringify(hit[0]));
